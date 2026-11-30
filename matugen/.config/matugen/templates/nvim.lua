@@ -1,0 +1,20 @@
+-- Wallpaper palette for the gtsilos colorscheme in Neovim.
+return {
+    mode = "{{mode}}",
+    surface = "{{colors.surface.default.hex}}",
+    surface_container_lowest = "{{colors.surface_container_lowest.default.hex}}",
+    surface_container_low = "{{colors.surface_container_low.default.hex}}",
+    surface_container = "{{colors.surface_container.default.hex}}",
+    surface_container_high = "{{colors.surface_container_high.default.hex}}",
+    surface_container_highest = "{{colors.surface_container_highest.default.hex}}",
+    on_surface = "{{colors.on_surface.default.hex}}",
+    on_surface_variant = "{{colors.on_surface_variant.default.hex}}",
+    outline = "{{colors.outline.default.hex}}",
+    outline_variant = "{{colors.outline_variant.default.hex}}",
+    primary = "{{colors.primary.default.hex}}",
+    on_primary = "{{colors.on_primary.default.hex}}",
+    secondary_container = "{{colors.secondary_container.default.hex}}",
+    on_secondary_container = "{{colors.on_secondary_container.default.hex}}",
+    tertiary = "{{colors.tertiary.default.hex}}",
+    error = "{{colors.error.default.hex}}",
+}
