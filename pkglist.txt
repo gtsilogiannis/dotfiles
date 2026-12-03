@@ -5,6 +5,7 @@ android-udev
 awww
 base
 base-devel
+bash-language-server
 bat
 bear
 bluetui
@@ -48,6 +49,8 @@ linux
 linux-firmware
 linux-headers
 loupe
+lua-language-server
+luacheck
 matugen
 micro
 nautilus
@@ -70,6 +73,7 @@ qt6-wayland
 quickshell
 resvg
 ripgrep
+ruff
 sbctl
 sddm
 shellcheck
@@ -78,9 +82,11 @@ slurp
 spotify-launcher
 starship
 stow
+stylua
 sudo
 tcpdump
 thermald
+tree-sitter-cli
 ttf-caladea
 ttf-ibm-plex
 ttf-material-symbols-variable
