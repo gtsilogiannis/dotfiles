@@ -163,6 +163,7 @@ for name, spec in pairs(groups) do
 end
 
 -- ANSI colors for :terminal, the Catppuccin Mocha set kitty uses.
+-- stylua: ignore
 local ansi = {
     "#45475a", red, green, yellow, blue, pink, teal, "#bac2de",
     "#585b70", red, green, yellow, blue, pink, teal, "#a6adc8",

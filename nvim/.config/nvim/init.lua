@@ -17,5 +17,6 @@ require("plugins.completion")
 require("plugins.icons")
 require("plugins.picker")
 require("plugins.git")
+require("plugins.format")
 
 require("config.lsp")

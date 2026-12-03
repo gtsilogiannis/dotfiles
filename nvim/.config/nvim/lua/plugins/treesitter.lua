@@ -5,6 +5,7 @@ vim.pack.add({
 })
 
 -- Installs in the background and skips parsers that are already present.
+-- stylua: ignore
 require("nvim-treesitter").install({
     "bash", "c", "cpp", "css", "diff", "gitcommit", "json", "lua", "luadoc",
     "markdown", "markdown_inline", "python", "qmljs", "query", "toml", "vim",
