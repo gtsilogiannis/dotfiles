@@ -19,5 +19,6 @@ require("plugins.icons")
 require("plugins.picker")
 require("plugins.git")
 require("plugins.format")
+require("plugins.keys")
 
 require("config.lsp")
