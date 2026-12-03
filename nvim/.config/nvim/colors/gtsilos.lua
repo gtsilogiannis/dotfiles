@@ -19,15 +19,16 @@ local fallback = {
     secondary_container = "#45475a",
     on_secondary_container = "#cdd6f4",
     tertiary = "#fab387",
+    on_tertiary = "#1e1e2e",
     error = "#f38ba8",
+    on_error = "#1e1e2e",
 }
 
 -- matugen rewrites the file on every wallpaper change, so never reuse the cached module.
 package.loaded.palette = nil
 local ok, p = pcall(require, "palette")
-if not ok then
-    p = fallback
-end
+-- A palette written before a role was added lacks it until matugen runs again.
+p = ok and vim.tbl_extend("keep", p, fallback) or fallback
 
 local red, green, yellow = "#f38ba8", "#a6e3a1", "#f9e2af"
 local blue, pink, teal = "#89b4fa", "#f5c2e7", "#94e2d5"
@@ -77,6 +78,20 @@ local groups = {
     TabLine = { fg = p.on_surface_variant, bg = p.surface_container },
     TabLineSel = { fg = p.on_secondary_container, bg = p.secondary_container, bold = true },
     TabLineFill = {},
+    StatusLineModeNormal = { fg = p.on_primary, bg = p.primary, bold = true },
+    StatusLineModeInsert = { fg = p.on_tertiary, bg = p.tertiary, bold = true },
+    StatusLineModeVisual = { fg = p.on_secondary_container, bg = p.secondary_container, bold = true },
+    StatusLineModeReplace = { fg = p.on_error, bg = p.error, bold = true },
+    StatusLineModeCommand = { fg = p.on_surface, bg = p.surface_container_highest, bold = true },
+    StatusLineModeTerminal = { link = "StatusLineModeInsert" },
+    StatusLineMuted = { fg = p.on_surface_variant, bg = p.surface_container },
+    StatusLineAdded = { fg = green, bg = p.surface_container },
+    StatusLineChanged = { fg = yellow, bg = p.surface_container },
+    StatusLineRemoved = { fg = red, bg = p.surface_container },
+    StatusLineError = { fg = p.error, bg = p.surface_container },
+    StatusLineWarn = { fg = yellow, bg = p.surface_container },
+    StatusLineInfo = { fg = blue, bg = p.surface_container },
+    StatusLineHint = { fg = p.tertiary, bg = p.surface_container },
     WinBar = { fg = p.on_surface_variant },
     WinBarNC = { fg = p.outline },
 

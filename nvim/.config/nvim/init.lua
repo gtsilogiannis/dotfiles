@@ -7,6 +7,7 @@ vim.g.maplocalleader = " "
 
 require("config.options")
 require("config.colors")
+require("config.statusline")
 require("config.keymaps")
 require("config.autocmds")
 
