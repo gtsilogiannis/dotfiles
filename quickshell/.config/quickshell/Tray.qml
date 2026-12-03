@@ -11,7 +11,7 @@ Pill {
 
     // Hidden: covered by the control center, the media pill or the workspace icons.
     // Claude Desktop's item also ignores activation and its menu never opens.
-    readonly property var items: SystemTray.items.values.filter(item => !/nm-applet|blueman|bluetooth|spotify|^claude_status_icon/i.test(item.id))
+    readonly property var items: SystemTray.items.values.filter(item => !/nm-applet|blueman|bluetooth|spotify|^claude_status_icon|^todoist_status_icon/i.test(item.id))
 
     interactive: false
     visible: items.length > 0
