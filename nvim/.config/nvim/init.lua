@@ -16,5 +16,6 @@ require("plugins.treesitter")
 require("plugins.completion")
 require("plugins.icons")
 require("plugins.picker")
+require("plugins.git")
 
 require("config.lsp")
