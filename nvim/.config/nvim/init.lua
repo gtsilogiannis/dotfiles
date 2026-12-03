@@ -6,7 +6,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 require("config.options")
-vim.cmd.colorscheme("gtsilos")
+require("config.colors")
 require("config.keymaps")
 require("config.autocmds")
 
