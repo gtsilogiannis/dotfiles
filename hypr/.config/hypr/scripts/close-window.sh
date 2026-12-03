@@ -3,7 +3,9 @@
 # background once their window is closed.
 set -u
 
-class=$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // empty')
+win=$(hyprctl activewindow -j 2>/dev/null)
+class=$(printf '%s' "$win" | jq -r '.class // empty')
+pid=$(printf '%s' "$win" | jq -r '.pid // empty')
 
 case "$class" in
     com.anthropic.Claude)
@@ -18,6 +20,10 @@ case "$class" in
             done
             pkill -KILL -x claude-desktop
         ) >/dev/null 2>&1 &
+        ;;
+    *[Tt]odoist*)
+        # Closing the window only hides it to the tray, which the bar does not show.
+        [ -n "$pid" ] && kill "$pid"
         ;;
     *)
         hyprctl dispatch 'hl.dsp.window.close()' >/dev/null
