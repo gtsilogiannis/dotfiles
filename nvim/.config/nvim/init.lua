@@ -20,5 +20,6 @@ require("plugins.picker")
 require("plugins.git")
 require("plugins.format")
 require("plugins.keys")
+require("plugins.files")
 
 require("config.lsp")
