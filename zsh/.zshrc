@@ -150,6 +150,10 @@ alias sysclean='sudo pacman -Rns $(pacman -Qtdq) 2>/dev/null; sudo paccache -rk1
 alias fpl='cd ~/FPL && source venv/bin/activate'
 
 export PATH="$HOME/.local/bin:$PATH"
+# Editor for git, sudoedit and pacdiff
+export EDITOR=nvim
+export VISUAL=nvim
+export DIFFPROG='nvim -d'
 # ssh-agent.service socket; add the key once per session
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 ssh-add -l >/dev/null 2>&1; [[ $? -eq 1 ]] && ssh-add ~/.ssh/id_ed25519
