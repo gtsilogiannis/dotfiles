@@ -26,7 +26,13 @@ jobs:
           shellcheck "${files[@]}"
 
       - name: luacheck
-        run: luacheck hypr matugen/.config/matugen/templates/hyprland.lua
+        run: |
+          luacheck hypr nvim \
+            matugen/.config/matugen/templates/hyprland.lua \
+            matugen/.config/matugen/templates/nvim.lua
+
+      - name: stylua
+        run: npx --yes @johnnymorganz/stylua-bin@2.6.0 --check nvim/.config/nvim
 
       - name: JSON and TOML
         run: |
