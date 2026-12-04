@@ -29,6 +29,14 @@ words = [
     "acpi", "coretemp", "faillock", "gamezone", "gecos", "hwdec", "hwmon",
     "ideapad", "initramfs", "iowait", "libva", "modconf", "modeset", "nullok",
     "prober", "softirq", "sysfs", "uvm", "vaapi", "vconsole", "wmi", "zram",
+    # Neovim
+    "autocmd", "autocmds", "autocommands", "basedpyright", "bashls",
+    "colorscheme", "editorconfig", "filetype", "filetypes", "folke",
+    "gitcommit", "gitsigns", "ibhagwan", "keymaps", "langserver", "luacheckrc",
+    "luadoc", "luarc", "mikavilpas", "neovim", "netrw", "nohlsearch", "nvim",
+    "pyrightconfig", "qmljs", "redrawstatus", "saghen", "shfmt", "statusline",
+    "stevearc", "stylua", "treesitter", "tsupdate", "unnamedplus", "vimdoc",
+    "vimruntime", "wincmd",
     # Code
     "dddd", "dofile", "hhmm", "mipmap", "mipmaps", "pcall", "reoutput",
     "retiles", "retiling", "rewraps", "smoothstep", "unblurred", "yyyy",
