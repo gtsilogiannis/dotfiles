@@ -20,7 +20,7 @@ My Arch Linux desktop: Hyprland with a Lua config, a Quickshell bar and shell I 
 | **Wallpapers** | `awww` for images, `mpvpaper` for video, `rembg` cutouts for depth |
 | **Login** | SDDM with an own theme (`gtsilos`) |
 | **Terminal** | kitty + zsh + starship, Maple Mono NF |
-| **Editor** | Zed (Neovim next) |
+| **Editor** | Neovim (own config, `vim.pack`, LSP, treesitter), Zed |
 | **Files** | Nautilus, yazi |
 | **Fonts** | IBM Plex Sans, Maple Mono NF, Roboto Flex |
 | **GTK** | adw-gtk3 + matugen colors, Bibata Modern Classic cursor |
@@ -39,6 +39,7 @@ Picking a wallpaper runs `set-wallpaper.sh`. It sets the image (or a still of th
 | `gtk.css` | `~/.config/gtk-{3,4}.0/colors.css` (+ `gsettings` for light / dark) |
 | `starship.toml`, `zsh.zsh`, `yazi.toml` | their config folders |
 | `zed.json` | `~/.config/zed/themes/gtsilos.json` (Zed reloads it on change) |
+| `nvim.lua` | `~/.config/nvim/lua/palette.lua` (Neovim watches it and reloads `gtsilos`) |
 
 The outputs are generated, so they are not in the repo.
 
@@ -79,8 +80,8 @@ Full lists: [`pkglist.txt`](pkglist.txt) (official repos) and [`pkglist-aur.txt`
 | Audio and media | `pipewire`, `wireplumber`, `pavucontrol`, `playerctl`, `spotify-launcher` |
 | Terminal | `kitty`, `zsh` (+ autosuggestions, syntax highlighting, `fzf-tab`), `starship`, `fastfetch`, `zoxide`, `fzf`, `eza`, `bat`, `ripgrep`, `fd`, `btop` |
 | Files | `nautilus`, `nautilus-open-any-terminal`, `yazi`, `gvfs` |
-| Editors | `zed`, `neovim`, `micro` |
-| Development | `base-devel`, `clang`, `cmake`, `bear`, `valgrind`, `iverilog`, `verilator`, `uv`, `shellcheck`, `shfmt`, `github-cli` |
+| Editors | `zed`, `neovim`, `micro`, `tree-sitter-cli` |
+| Development | `base-devel`, `clang`, `cmake`, `bear`, `valgrind`, `iverilog`, `verilator`, `uv`, `shellcheck`, `shfmt`, `github-cli`, `lua-language-server`, `bash-language-server`, `basedpyright`, `ruff`, `stylua` |
 | Networking and security | `networkmanager`, `bluez`, `bluetui`, `nmap`, `tcpdump`, `python-scapy` |
 | Apps | `firefox`, `evince`, `loupe`, `onlyoffice-bin`, `vesktop-bin`, `claude-desktop`, `pomotroid-bin` |
 | System | `grub`, `os-prober`, `sbctl`, `zram-generator`, `thermald`, `nvidia-open-dkms`, `intel-media-driver` |
@@ -111,6 +112,13 @@ dotfiles/
 │   ├── *.qml                 bar, panels, menus, desktop widgets
 │   ├── lock/                 lock screen (own qs instance, PAM file)
 │   └── scripts/              wallpaper, modes, depth, lock, login
+├── nvim/.config/nvim/
+│   ├── init.lua              loads the modules below in order
+│   ├── colors/gtsilos.lua    colorscheme from the matugen palette
+│   ├── lsp/                  one file per language server
+│   └── lua/
+│       ├── config/           options, keymaps, autocmds, statusline, LSP
+│       └── plugins/          treesitter, completion, picker, git, format, keys, files
 ├── matugen/.config/matugen/  config.toml + templates/
 ├── kitty/ zsh/ fastfetch/ yazi/ zed/ micro/
 ├── gtk/ fontconfig/ mime/ desktop/ xdg-desktop-portal/ pacman/
@@ -131,13 +139,15 @@ cd ~/dotfiles
 sudo pacman -S --needed - < pkglist.txt
 yay -S --needed - < pkglist-aur.txt
 
-stow desktop fastfetch fontconfig gtk hypr kitty matugen micro mime pacman \
+stow desktop fastfetch fontconfig gtk hypr kitty matugen micro mime nvim pacman \
      quickshell xdg-desktop-portal yazi zed zsh
 ```
 
 `.stowrc` sets `--no-folding`, so Stow links files and never whole folders. After adding new files to a package, run `stow -R <package>`.
 
-Then generate the colors once. Until then Hyprland, Quickshell and zsh fall back to default colors:
+The first time Neovim starts, `vim.pack` asks to install its plugins at the commits in `nvim-pack-lock.json`.
+
+Then generate the colors once. Until then Hyprland, Quickshell, zsh and Neovim fall back to default colors:
 
 ```sh
 ~/.config/quickshell/scripts/set-wallpaper.sh ~/Pictures/wallpapers/static/<image>
