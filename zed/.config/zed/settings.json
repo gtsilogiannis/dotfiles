@@ -74,7 +74,7 @@
     "use_smartcase_search": true,
     "auto_signature_help": true,
     "diagnostics": {
-        "inline": { "enabled": true, "max_severity": "warning" },
+        "inline": { "enabled": false, "max_severity": "warning" },
     },
     "active_pane_modifiers": { "inactive_opacity": 0.85 },
     "indent_guides": { "enabled": true, "coloring": "indent_aware" },
