@@ -22,13 +22,17 @@ efibootmgr
 egl-wayland
 ethtool
 evince
+expac
 eza
 fastfetch
 fd
 ffmpegthumbnailer
 firefox
+flatpak
 fzf
+gdu
 git
+git-delta
 github-cli
 gnome-keyring
 grim
@@ -60,6 +64,7 @@ nmap
 noto-fonts-emoji
 nvidia-open-dkms
 nvidia-utils
+obsidian
 os-prober
 pacman-contrib
 pavucontrol
@@ -67,6 +72,7 @@ pipewire
 pipewire-alsa
 pipewire-pulse
 playerctl
+python-pillow
 python-pip
 python-scapy
 qt6-wayland
