@@ -5,8 +5,8 @@
 My Arch Linux desktop: Hyprland with a Lua config, a Quickshell bar and shell I wrote from scratch, and colors taken from the wallpaper for every themed app.
 
 [![lint](https://github.com/gtsilogiannis/dotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/gtsilogiannis/dotfiles/actions/workflows/lint.yml)
-![last commit](https://img.shields.io/github/last-commit/gtsilogiannis/dotfiles)
-![license](https://img.shields.io/github/license/gtsilogiannis/dotfiles)
+![last commit](https://img.shields.io/github/last-commit/gtsilogiannis/dotfiles?labelColor=151515&color=c1121f)
+![license](https://img.shields.io/github/license/gtsilogiannis/dotfiles?labelColor=151515&color=c1121f)
 
 [How it works](#how-it-works) · [Packages](#packages) · [Install](#install) · [Keybinds](#keybinds)
 
